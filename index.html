@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>心灵地图 · 荣格、MBTI八维与九型人格学习小程序</title>
+<meta name="theme-color" content="#2A6F6E">
+<meta name="description" content="荣格心理学 · MBTI 八维 · 九型人格 · 12 周学习路线">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="心灵地图">
+<style>
+:root{--paper:#F7F5F0;--surface:#fff;--ink:#1E242B;--muted:#5F6973;--line:#E4DFD5;--teal:#2A6F6E;--tealsoft:#EBF3F2;--terra:#C26D4A;--terrasoft:#FBF0EB;--sage:#4B8363;--sagesoft:#EDF4F0;--plum:#6B5B8C;--plumsoft:#F2EFF7}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(247,245,240,.96);backdrop-filter:blur(8px)}
+.wrap{max-width:1152px;margin:0 auto;padding:0 16px}
+.head{padding:12px 0;display:flex;flex-direction:column;gap:12px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;flex:none;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.logo svg{width:20px;height:20px}
+h1{font-size:17px;margin:0;line-height:1.25}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 4px}
+.sub{font-size:12px;color:var(--muted);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--teal)}
+.pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px}
+nav{display:flex;gap:4px;overflow-x:auto;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px;box-shadow:0 1px 2px rgba(0,0,0,.04);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:1 0 auto;border:0;background:transparent;color:var(--muted);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.nav-btn:hover{background:#EDE9E0;color:var(--ink)}.nav-btn.active{background:var(--ink);color:#fff}
+main{padding:24px 0 64px}
+.view{display:none}.view.active{display:block;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.grid2{display:grid;gap:16px}.grid-cards{display:grid;gap:16px}
+.badge{display:inline-flex;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--tealsoft);color:var(--teal)}
+.badge.terra{background:var(--terrasoft);color:var(--terra)}.badge.sage{background:var(--sagesoft);color:var(--sage)}.badge.plum{background:var(--plumsoft);color:var(--plum)}
+.muted{color:var(--muted)}.small{font-size:13px;line-height:1.65}.tiny{font-size:12px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+.chip:hover{background:var(--tealsoft)}.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.progressbox{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:12px 0}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+.bar.terra{height:6px}.bar.terra>i{background:var(--terra)}
+.phasestats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.phasestats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 2px}
+.weekhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.concepts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.concept{font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.check{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);font-size:13px;font-weight:600;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--teal);flex:none}
+.check.done{background:var(--tealsoft);border-color:#BFD8D6;color:var(--teal)}
+.typegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.typebtn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 2px;font-size:13px;font-weight:700;color:var(--ink)}
+.typebtn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:1px}
+.typebtn.sel-primary{background:var(--teal);border-color:var(--teal);color:#fff}.typebtn.sel-primary small{color:#D7EAE8}
+.typebtn.sel-secondary{background:var(--terra);border-color:var(--terra);color:#fff}.typebtn.sel-secondary small{color:#F7DDD2}
+.slot{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--paper)}
+.slot.shadow{background:var(--plumsoft);border-style:dashed}
+.fn{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.slot.shadow .fn{background:var(--plum)}
+.fncard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper);transition:opacity .15s,outline .15s}
+.fncard.dim{opacity:.32}.fncard.hl{outline:2px solid var(--teal)}
+.axisname{font-size:11px;color:var(--terra);font-weight:700}
+.ennwrap{max-width:380px;margin:0 auto}
+.enn-node{cursor:pointer}.enn-node circle{transition:stroke-width .15s}.enn-node:hover circle{stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:12px;color:var(--muted);margin-top:10px}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--teal);background:#fff}
+textarea{line-height:1.65;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:600}
+.btn:hover{background:var(--tealsoft)}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}.btn.danger:hover{color:var(--terra);background:var(--terrasoft)}
+.row{display:flex;gap:8px;align-items:center}.row.wrapflex{flex-wrap:wrap}.grow{flex:1}.between{justify-content:space-between}
+.result{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:13px 14px;font-size:14px;line-height:1.7}
+.result.good{border-color:#B9D6C2;background:var(--sagesoft)}.result.bad{border-color:#EBC9B8;background:var(--terrasoft)}
+.prompt{border:1px solid var(--line);background:rgba(235,243,242,.7);border-radius:12px;padding:13px;font-size:13px;line-height:1.65}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.55;color:var(--ink)}
+.opt:hover{border-color:var(--teal)}.opt.correct{background:var(--sagesoft);border-color:var(--sage);font-weight:600}
+.opt.wrong{background:var(--terrasoft);border-color:var(--terra)}
+.explain{border-left:3px solid var(--teal);background:var(--tealsoft);border-radius:0 12px 12px 0;padding:11px 13px;font-size:13px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,8px);z-index:50;background:var(--ink);color:#fff;border-radius:999px;padding:9px 17px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;line-height:1.6;margin:12px 0}
+.kv dt{color:var(--muted);font-weight:600;white-space:nowrap}.kv dd{margin:0}
+@media(min-width:768px){
+ .wrap{padding:0 24px}.head{flex-direction:row;align-items:center;justify-content:space-between}
+ nav{order:2}.brandrow{order:1}#headerPill{order:3}
+ .grid-cards{grid-template-columns:1fr 1fr}.overview{display:grid;grid-template-columns:7fr 5fr;gap:20px}
+ .pickers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ .stackgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stackgrid.single{grid-template-columns:1fr}
+ .glossary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+ .enngrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+ .notesgrid{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:start}
+}
+@media(max-width:767px){.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stackgrid{display:flex;flex-direction:column;gap:16px}.checks{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brandrow">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9z"></path><circle cx="12" cy="7.5" r="1" fill="currentColor"></circle></svg></div>
+      <div><h1>心灵地图 · 人格系统研习</h1><p class="sub">荣格心理学 · MBTI 八维 · 九型人格 · 12 周路线</p></div>
+    </div>
+  </div>
+  <nav aria-label="主导航">
+    <button data-tab="plan" class="nav-btn active">12周看板</button>
+    <button data-tab="mbti" class="nav-btn">八维实验室</button>
+    <button data-tab="enneagram" class="nav-btn">九型圆环</button>
+    <button data-tab="notes" class="nav-btn">笔记与自测</button>
+  </nav>
+  <div class="pill" id="headerPill"><span class="dot"></span><span id="headerProgress">已完成 0 / 24 项</span></div>
+</div></header>
+
+<main class="wrap">
+<!-- 12周 -->
+<section id="view-plan" class="view active stack">
+  <div class="card overview">
+    <div>
+      <span class="badge">系统学习路线图</span>
+      <h2 style="margin-top:10px">从底层无意识理论，到八维认知与九型动机</h2>
+      <p class="small muted">按每周「阅读输入 + 概念理解 + 真实生活打卡」节奏推进。进度与笔记自动保存在当前设备中，可随时回看和导出。</p>
+      <div class="chips" id="phaseFilter" style="margin-top:12px">
+        <button data-phase="all" class="chip active">全部 12 周</button>
+        <button data-phase="1" class="chip">1. 荣格地基</button>
+        <button data-phase="2" class="chip">2. MBTI 八维</button>
+        <button data-phase="3" class="chip">3. 九型人格</button>
+        <button data-phase="4" class="chip">4. 现代校准</button>
+      </div>
+    </div>
+    <div class="progressbox">
+      <div class="row between"><div><div class="tiny muted">总体完成进度</div><div style="font-size:30px;font-weight:700"><span id="totalPct">0</span><span class="muted" style="font-size:15px;font-weight:400">%</span></div></div>
+      <div class="tiny muted" style="text-align:right">已完成 <strong id="doneCount" style="color:var(--ink)">0</strong> / 24 项打卡<br>已写笔记 <strong id="notesCount" style="color:var(--ink)">0</strong> 周</div></div>
+      <div class="bar"><i id="totalBar" style="width:0%"></i></div>
+      <div class="phasestats" id="phaseStats"></div>
+    </div>
+  </div>
+  <div id="weeks" class="grid-cards"></div>
+</section>
+
+<!-- 八维 -->
+<section id="view-mbti" class="view stack">
+  <div class="card">
+    <div class="row between wrapflex">
+      <div><h2 style="font-size:18px">MBTI 八维认知功能实验室</h2><p class="small muted" style="margin:0">点选 16 型中的任意类型，展开完整八维功能栈（含 Beebe 阴影原型），或开启对比查看两型轴线差异。</p></div>
+      <label class="chip" style="display:inline-flex;gap:7px;align-items:center;padding:8px 13px"><input id="compareToggle" type="checkbox" style="accent-color:var(--teal);width:15px;height:15px">开启双类型对比</label>
+    </div>
+    <div class="pickers" style="margin-top:18px;display:grid;gap:20px">
+      <div><div class="row between tiny" style="margin-bottom:8px"><span>主选类型：<strong id="primaryLabel" style="color:var(--teal)">INTJ</strong></span><span class="muted">按 NT / NF / SJ / SP 分组</span></div><div id="primaryGrid" class="typegrid"></div></div>
+      <div id="compareWrap" style="display:none"><div class="row between tiny" style="margin-bottom:8px"><span>对比类型：<strong id="secondaryLabel" style="color:var(--terra)">INTP</strong></span><span class="muted">推荐试试 INTJ vs INTP</span></div><div id="secondaryGrid" class="typegrid"></div></div>
+    </div>
+  </div>
+  <div id="stackOut" class="stackgrid single"></div>
+  <div class="card">
+    <div class="row between wrapflex"><div><h3>八维认知功能速查卡</h3><p class="tiny muted" style="margin:0">按轴线筛选，高亮相对应的功能对。</p></div>
+    <div class="chips" id="axisFilter">
+      <button data-axis="all" class="chip active">全部</button><button data-axis="Ni-Se" class="chip">Ni-Se 轴</button>
+      <button data-axis="Si-Ne" class="chip">Si-Ne 轴</button><button data-axis="Ti-Fe" class="chip">Ti-Fe 轴</button>
+      <button data-axis="Fi-Te" class="chip">Fi-Te 轴</button>
+    </div></div>
+    <div id="glossary" class="glossary" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- 九型 -->
+<section id="view-enneagram" class="view stack">
+  <div class="enngrid" style="display:grid;gap:16px">
+    <div class="card">
+      <div class="row between"><div><h2 style="font-size:18px">九型人格圆环与动态箭头</h2><p class="tiny muted" style="margin:0">点击圆环上的号码，查看相邻翼型、成长（整合）与压力（解离）方向。</p></div><span id="ennBadge" class="badge terra">腹中心</span></div>
+      <div class="ennwrap"><svg id="ennSvg" viewBox="0 0 360 360" style="width:100%;height:auto" role="img" aria-label="九型人格互动圆环"></svg></div>
+      <div class="legend">
+        <span><i class="dotc" style="background:var(--ink)"></i>当前主型</span>
+        <span><i class="dotc" style="background:var(--terra)"></i>相邻翼型</span>
+        <span><i class="dotc" style="background:var(--sage);border-radius:2px;width:16px;height:3px;vertical-align:middle"></i>成长箭头</span>
+        <span style="color:var(--terra)">- - -</span><span style="margin-left:-9px">压力箭头</span>
+      </div>
+    </div>
+    <div class="stack" style="gap:16px">
+      <div id="ennDetail" class="card"></div>
+      <div class="card">
+        <h3>翼型 / Tritype 校对器</h3>
+        <p class="tiny muted">输入像 <code>8w4</code>、<code>8w7</code>、<code>845</code> 这样的格式，立刻检查是否符合九型规则。</p>
+        <div class="row"><input id="wingInput" type="text" value="8w4" placeholder="例如：8w4、8w7、4w5、845" autocomplete="off"><button id="wingBtn" class="btn primary" style="flex:none">校验</button></div>
+        <div class="chips" style="margin:10px 0">
+          <button class="chip quick" data-code="8w4">试试 8w4</button><button class="chip quick" data-code="8w7">试试 8w7</button>
+          <button class="chip quick" data-code="4w5">试试 4w5</button><button class="chip quick" data-code="845">试试 845</button>
+        </div>
+        <div id="wingResult" class="result"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row between wrapflex"><div><h3>本能副型（Instinctual Variants）</h3><p class="tiny muted" style="margin:0">同一主型在不同本能主导下，呈现出的外在风格差异极大。</p></div>
+    <div class="chips" id="instTabs"><button data-inst="sp" class="chip active">自保 sp</button><button data-inst="so" class="chip">社交 so</button><button data-inst="sx" class="chip">一对一 sx</button></div></div>
+    <div id="instOut" class="result" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- 笔记与自测 -->
+<section id="view-notes" class="view">
+  <div class="notesgrid" style="display:grid;gap:20px">
+    <div class="card stack" style="gap:14px">
+      <div class="row between wrapflex"><div><h2 style="font-size:18px">每周学习笔记与打卡反思</h2><p class="tiny muted" style="margin:0">笔记仅保存在你的当前设备中，可一键导出为 Markdown。</p></div>
+      <button id="exportBtn" class="btn">导出全部笔记 (.md)</button></div>
+      <div class="row"><label for="noteWeek" class="tiny muted" style="flex:none;font-weight:600">选择周次：</label><select id="noteWeek"></select></div>
+      <div id="notePrompt" class="prompt"></div>
+      <textarea id="noteText" rows="7" placeholder="写下本周的阅读摘录、自身观察或情绪触发点记录..."></textarea>
+      <div class="row between wrapflex"><span id="noteStatus" class="tiny muted">尚未保存改动</span>
+      <div class="row"><button id="clearNote" class="btn danger">清空本周</button><button id="saveNote" class="btn primary">保存笔记</button></div></div>
+      <div style="border-top:1px solid var(--line);padding-top:14px"><div class="tiny muted" style="font-weight:700;margin-bottom:8px">已记录的周次</div><div id="noteChips" class="chips"></div></div>
+    </div>
+    <div class="card stack" style="gap:14px">
+      <div class="row between"><div><h2 style="font-size:18px">易混概念快测</h2><p class="tiny muted" style="margin:0">用 8 道小题巩固荣格、八维与九型的核心区分。</p></div><span class="pill" id="quizScore" style="color:var(--ink)">0 / 8</span></div>
+      <div class="bar terra" style="margin:0"><i id="quizBar" style="width:12.5%"></i></div>
+      <div id="quizBody" class="stack" style="gap:10px"></div>
+      <div class="row between" style="border-top:1px solid var(--line);padding-top:12px">
+        <button id="quizRestart" class="btn">重新开始</button>
+        <div class="row"><button id="quizPrev" class="btn">上一题</button><button id="quizNext" class="btn dark">下一题</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const PHASES=[{id:1,name:'荣格地基',short:'荣格',badge:''},{id:2,name:'MBTI 八维',short:'八维',badge:''},{id:3,name:'九型人格',short:'九型',badge:'terra'},{id:4,name:'现代校准',short:'校准',badge:'sage'}];
+const WEEKS=[
+{week:1,phase:1,title:'意识与无意识全景',reading:'《人及其象征》前半部分（荣格亲撰章节）',concepts:['意识','个人无意识','集体无意识','原型 Archetype'],exercise:'记录 1 次“明显不符合你平时理智反应”的情绪波动，写出当时可能触发了什么心理情结。'},
+{week:2,phase:1,title:'人格结构：面具、阴影与阿尼玛/阿尼姆斯',reading:'《心灵的地图：荣格心理学导论》第 2–5 章',concepts:['人格面具 Persona','阴影 Shadow','投射 Projection','阿尼玛/阿尼姆斯'],exercise:'写下 1 个你非常讨厌的他人特质，自问“我身上是否以某种压抑的方式也有这一面”。'},
+{week:3,phase:1,title:'自性与个体化',reading:'《心灵的地图》后半部分 + 选读《荣格自传》早期章节',concepts:['自性 Self','共时性','个体化 Individuation','情结 Complex'],exercise:'用 3 句话总结你当前阶段最想整合的“内在冲突”，完成第一阶段复盘。'},
+{week:4,phase:2,title:'回到荣格源头：态度与四功能',reading:'荣格《心理类型》精选章节 + 《天生不同》基础篇',concepts:['能量向性 E/I','感知功能 S/N','判断功能 T/F','八维符号'],exercise:'脱离测试分数，分别用 1 个真实决定举例说明你平时更依赖 S/N 还是 T/F。'},
+{week:5,phase:2,title:'八维功能栈与四组对立轴',reading:'八维功能栈（主导—辅助—第三—劣势）专题资料',concepts:['Ti-Fe 轴','Fi-Te 轴','Si-Ne 轴','Ni-Se 轴'],exercise:'在「八维实验室」中挑出自己最可能的 4 功能栈，并和最容易混淆的 1 个相邻类型做对比。'},
+{week:6,phase:2,title:'压力状态与阴影功能',reading:'娜奥米·昆克《那真的是我吗？》核心章节 + John Beebe 八维原型入门',concepts:['劣势功能 Grip','循环状态 Loop','阴影功能 5–8'],exercise:'回顾最近一次极端疲惫或焦虑时的失常行为，对照看是否符合劣势功能的典型表现。'},
+{week:7,phase:3,title:'核心动机与九大类型',reading:'里索 & 哈德森《九型人格》第 1–9 型核心概览',concepts:['三元中心 脑/心/腹','核心恐惧','核心欲望','基本执念'],exercise:'不看外在行为，只对比“我最害怕失去什么”，筛出最接近自己的 2–3 个候选号码。'},
+{week:8,phase:3,title:'翼型、整合与解离方向',reading:'《九型人格》进阶章节（Wing 与动态箭头）',concepts:['翼型 Wing','成长箭头','压力箭头','健康层级'],exercise:'在「九型圆环」中确认候选主型与相邻翼型（如 8w7/8w9），记录 1 个“压力下变了个人”的瞬间。'},
+{week:9,phase:3,title:'本能副型与 Tritype 交叉视角',reading:'本能副型（sp / so / sx）与 Tritype 导读',concepts:['自保 sp','社交 so','一对一 sx','Tritype 三元组合'],exercise:'用「MBTI + 九型」写 1 份双维度画像（如 INTJ + 5w4 或 ENTJ + 8w7），观察两者各解释了什么。'},
+{week:10,phase:4,title:'大五人格（Big Five / OCEAN）',reading:'大五人格科普与特质论基础资料',concepts:['开放性 O','尽责性 C','外向性 E','宜人性 A','神经质 N'],exercise:'对照 MBTI 四个字母，标注哪些维度对应大五特质，哪些是大五额外补足的（如神经质）。'},
+{week:11,phase:4,title:'依恋类型与关系动力学',reading:'成人依恋理论入门（安全 / 焦虑 / 回避 / 恐惧-回避）',concepts:['安全基地','追逃循环','情绪调节'],exercise:'复盘一段重要关系，分辨哪些摩擦来自“认知偏好不同”，哪些来自“依恋/九型防御机制”。'},
+{week:12,phase:4,title:'综合复盘与去标签化',reading:'重读自己第 1–11 周的打卡笔记',concepts:['观察镜而非标签','个体整合','成长习惯'],exercise:'总结你的“3 个核心优势 + 2 个高频盲区 + 1 个本周就能落地的小习惯”。'}];
+const FUNCTIONS={
+Ni:{name:'内倾直觉',cat:'感知 N',axis:'Ni-Se',short:'收敛洞察、远景模式、抓住单一本质趋势。',detail:'擅长在后台整合信息，突然浮现“事态会这样演变”的直觉预感。压力或弱势时容易钻牛角尖、脱离现实细节。'},
+Ne:{name:'外倾直觉',cat:'感知 N',axis:'Si-Ne',short:'发散联想、探索多种可能性与新联系。',detail:'看到一个点就能迅速联想到十种脑洞与跨界组合，喜欢开放选项；过度时容易分散精力、难以收尾。'},
+Si:{name:'内倾感觉',cat:'感知 S',axis:'Si-Ne',short:'沉淀过往经验、对比细节差异与稳定性。',detail:'将当下体验与记忆库逐一比对，重视可靠规律、身体感受与经验证的方法；过度时可能过于保守。'},
+Se:{name:'外倾感觉',cat:'感知 S',axis:'Ni-Se',short:'敏锐捕捉当下现场感官、迅速采取行动。',detail:'对环境变化、节奏、色彩、机会非常敏感，讲究“眼见为实、立刻反应”；过度时易追求即时刺激。'},
+Ti:{name:'内倾思考',cat:'判断 T',axis:'Ti-Fe',short:'构建严密的内部逻辑框架与概念精度。',detail:'关心“这件事在原理上是否自洽”，喜欢拆解定义、找逻辑漏洞；不盲信权威与外部共识。'},
+Te:{name:'外倾思考',cat:'判断 T',axis:'Fi-Te',short:'依据客观标准、效率与结果组织系统。',detail:'关心“怎么用最快、可验证的方法把事做成”，擅长拆解目标、定指标、排优先级。'},
+Fi:{name:'内倾情感',cat:'判断 F',axis:'Fi-Te',short:'锚定内在核心价值、真实性与个人良知。',detail:'对“这是否违背我内心认可的真诚与原则”高度敏感，情感深沉且未必外露，厌恶虚伪与强迫。'},
+Fe:{name:'外倾情感',cat:'判断 F',axis:'Ti-Fe',short:'感知群体情绪氛围、维系和谐与关系联结。',detail:'敏锐读取他人表情和空气中的情绪，擅长安抚、协调和表达共情；过度时容易压抑自身真实需求。'}};
+const SLOTS=[{label:'第 1 位 · 主导功能',archetype:'英雄（Hero）',zone:'ego'},{label:'第 2 位 · 辅助功能',archetype:'父母（Parent）',zone:'ego'},{label:'第 3 位 · 第三功能',archetype:'永恒少年（Child）',zone:'ego'},{label:'第 4 位 · 劣势功能',archetype:'阿尼玛/阿尼姆斯（Inferior）',zone:'ego'},{label:'第 5 位 · 对立功能',archetype:'对手（Opposing）',zone:'shadow'},{label:'第 6 位 · 批评功能',archetype:'批评家（Critical Parent）',zone:'shadow'},{label:'第 7 位 · 盲点功能',archetype:'欺骗者（Trickster）',zone:'shadow'},{label:'第 8 位 · 魔鬼功能',archetype:'魔鬼（Demon）',zone:'shadow'}];
+const MBTI=[
+{code:'INTJ',group:'NT',title:'战略建筑师',stack:['Ni','Te','Fi','Se','Ne','Ti','Fe','Si'],grip:'过度放纵感官、冲动消费或对细节极度焦虑（Se 失控）。'},
+{code:'INTP',group:'NT',title:'逻辑架构师',stack:['Ti','Ne','Si','Fe','Te','Ni','Se','Fi'],grip:'突然情绪爆发、极度在意他人是否讨厌自己（Fe 失控）。'},
+{code:'ENTJ',group:'NT',title:'统筹指挥官',stack:['Te','Ni','Se','Fi','Ti','Ne','Si','Fe'],grip:'突然变得玻璃心、自我怀疑或觉得没人理解自己（Fi 失控）。'},
+{code:'ENTP',group:'NT',title:'思辨发明家',stack:['Ne','Ti','Fe','Si','Ni','Te','Fi','Se'],grip:'执着于琐碎身体不适、钻牛角尖回忆过去失误（Si 失控）。'},
+{code:'INFJ',group:'NF',title:'洞察引路人',stack:['Ni','Fe','Ti','Se','Ne','Fi','Te','Si'],grip:'暴饮暴食、对强刺激过度敏感或鲁莽行事（Se 失控）。'},
+{code:'INFP',group:'NF',title:'价值调停者',stack:['Fi','Ne','Si','Te','Fe','Ni','Se','Ti'],grip:'变得刻薄挑剔、狂抓效率与控制细节（Te 失控）。'},
+{code:'ENFJ',group:'NF',title:'鼓舞协调者',stack:['Fe','Ni','Se','Ti','Fi','Ne','Si','Te'],grip:'突然冷漠疏离、用僵化逻辑苛责自己或他人（Ti 失控）。'},
+{code:'ENFP',group:'NF',title:'灵感点燃者',stack:['Ne','Fi','Te','Si','Ni','Fe','Ti','Se'],grip:'陷入悲观、死抠过往细节和身体症状（Si 失控）。'},
+{code:'ISTJ',group:'SJ',title:'稳健执行者',stack:['Si','Te','Fi','Ne','Se','Ti','Fe','Ni'],grip:'脑中不受控涌现各种灾难性坏结果联想（Ne 失控）。'},
+{code:'ISFJ',group:'SJ',title:'细心守护者',stack:['Si','Fe','Ti','Ne','Se','Fi','Te','Ni'],grip:'过度担心未来失控、反复设想最糟可能（Ne 失控）。'},
+{code:'ESTJ',group:'SJ',title:'秩序管理者',stack:['Te','Si','Ne','Fi','Ti','Se','Ni','Fe'],grip:'突然觉得一切毫无意义、情绪低落敏感（Fi 失控）。'},
+{code:'ESFJ',group:'SJ',title:'温暖组织者',stack:['Fe','Si','Ne','Ti','Fi','Se','Ni','Te'],grip:'突然冷酷挑刺、钻入僵化的对错逻辑（Ti 失控）。'},
+{code:'ISTP',group:'SP',title:'冷静工匠',stack:['Ti','Se','Ni','Fe','Te','Si','Ne','Fi'],grip:'情绪化失控、急于确认别人是否认可自己（Fe 失控）。'},
+{code:'ISFP',group:'SP',title:'感官艺术家',stack:['Fi','Se','Ni','Te','Fe','Si','Ne','Ti'],grip:'突然变得急躁严厉、强行用硬规则管控（Te 失控）。'},
+{code:'ESTP',group:'SP',title:'现场行动派',stack:['Se','Ti','Fe','Ni','Si','Te','Fi','Ne'],grip:'突然陷入神秘主义式的坏预感与悲观宿命论（Ni 失控）。'},
+{code:'ESFP',group:'SP',title:'活力表演者',stack:['Se','Fi','Te','Ni','Si','Fe','Ti','Ne'],grip:'对未来产生毫无根据的灾难化解读（Ni 失控）。'}];
+const ENN={
+1:{name:'改革者 / 完美型',center:'腹中心（本能）',fear:'害怕自己是腐坏的、有缺陷的或邪恶的',desire:'渴望保持正直、良好与平衡',wings:[9,2],growth:7,stress:4,note:'成长向 7 号学会松弛与接纳快乐；压力向 4 号容易陷入自责、觉得无人理解。'},
+2:{name:'助人者 / 给予型',center:'心中心（情感）',fear:'害怕自己不被爱、不被需要',desire:'渴望感受到被爱与被珍惜',wings:[1,3],growth:4,stress:8,note:'成长向 4 号学会诚实面对自身需求；压力向 8 号可能突然强硬控制、指责他人忘恩负义。'},
+3:{name:'成就者 / 实干型',center:'心中心（情感）',fear:'害怕自己没有价值、是个失败者',desire:'渴望感到有价值、被认可',wings:[2,4],growth:6,stress:9,note:'成长向 6 号重视团队与真实承诺；压力向 9 号容易陷入麻木、拖延与抽离。'},
+4:{name:'自我者 / 浪漫型',center:'心中心（情感）',fear:'害怕没有独特身份或存在意义',desire:'渴望找到真实的自我并创造独特价值',wings:[3,5],growth:1,stress:2,note:'成长向 1 号把情绪转化为自律行动；压力向 2 号容易过度讨好、依赖他人关注。'},
+5:{name:'理智者 / 观察型',center:'脑中心（思维）',fear:'害怕无能、无助或能量被外界耗尽',desire:'渴望拥有能力、洞察与自足',wings:[4,6],growth:8,stress:7,note:'成长向 8 号更敢于在现实中果断行动；压力向 7 号容易变得焦躁、跳跃与心神不宁。'},
+6:{name:'忠诚者 / 疑惑型',center:'脑中心（思维）',fear:'害怕失去支持、指导与安全保障',desire:'渴望获得安全感与可靠依靠',wings:[5,7],growth:9,stress:3,note:'成长向 9 号学会放松并信任当下；压力向 3 号容易变得好胜、焦虑地证明自己。'},
+7:{name:'活跃者 / 享乐型',center:'脑中心（思维）',fear:'害怕被剥夺自由、困在痛苦中',desire:'渴望满足、自由与丰富体验',wings:[6,8],growth:5,stress:1,note:'成长向 5 号沉淀专注与深度思考；压力向 1 号容易突然变得严苛、易怒、爱挑毛病。'},
+8:{name:'挑战者 / 领袖型',center:'腹中心（本能）',fear:'害怕被他人伤害、背叛或控制',desire:'渴望保护自己并掌控自身命运',wings:[7,9],growth:2,stress:5,note:'合法翼型只有相邻的 8w7 和 8w9（没有 8w4）。成长向 2 号展现温柔与关怀；压力向 5 号倾向于退缩观察、隐藏脆弱。'},
+9:{name:'和平者 / 调停型',center:'腹中心（本能）',fear:'害怕失去联结、发生冲突与分裂',desire:'渴望内心平静与关系和谐',wings:[8,1],growth:3,stress:6,note:'成长向 3 号唤醒行动力与自我价值感；压力向 6 号容易变得焦虑多疑、反复担忧。'}};
+const INSTINCTS={
+sp:{title:'自保副型（Self-Preservation · sp）',focus:'资源、健康、安全感、作息、财务与个人边界',desc:'优先关注现实生存条件是否安稳。即便都是 8 号，sp 8 会像“闷声掌控领地的务实派”，把精力放在保护家人、资源和生活底线上，而不是到处争辩。',blindspot:'压力下容易过度囤积、紧绷于身体细节，或把自己封闭在舒适区里。'},
+so:{title:'社交副型（Social · so）',focus:'群体角色、归属感、规则、声望与公共议题',desc:'雷达天然对准“谁在这个群体里有位置、大家怎么看待彼此”。即使是内向型人，so 副型也依然高度关注社交规则与群体动态。',blindspot:'容易过度在意群体评价、地位焦虑，或者为了“合群/正确”忽视真实感受。'},
+sx:{title:'一对一副型（Sexual / One-to-One · sx）',focus:'强烈张力、深度连接、化学反应、专注投入',desc:'追求“电流感”和全神贯注的深度融合（不一定只限恋爱，也包括对某个兴趣或信念的狂热）。说话和情绪通常更有浓度与冲击力。',blindspot:'在关系和兴趣中容易大起大落，要么全情投入，要么迅速觉得索然无味。'}};
+const QUIZ=[
+{q:'一个人最捍卫自己的自主权、绝不愿被人控制，同时又爱新鲜体验、讨厌被束缚。按九型翼型规则，他最可能是？',options:['8w9：强势而沉稳，偏爱守住自己的领地','8w7：以 8 号的自主与力量为核心，带 7 号的活力与求新','8w4：以 8 号为核心，带 4 号的独特与情绪深度','7w6：以 7 号的求新为核心，带 6 号的谨慎与忠诚'],answer:1,explain:'核心是 8 号的自主与反控制，副翼带来 7 号的新鲜感与行动力，所以是 8w7。翼型只能取圆环上相邻的号码，8 的相邻翼只有 7 和 9，不存在 8w4。'},
+{q:'一个人做决定时，先在脑中把整体图景和未来走向推演清楚，再用外部的效率与结果标准去落地执行。这最像哪组功能顺序？',options:['Ti → Ne：先拆概念逻辑，再发散可能性','Fi → Se：先守内在价值，再抓当下机会','Ni → Te：先内倾直觉收敛远景，再外倾思考组织落地','Si → Fe：先比对过往经验，再照顾群体氛围'],answer:2,explain:'“先整体直觉推演未来”是 Ni 的收敛洞察，“再外部效率落地”是 Te 的组织执行，Ni→Te 正是 INTJ / ENTJ 的核心轴线。'},
+{q:'关于 INTJ 与 INTP 的主导功能，下列哪一项正确？',options:['INTJ 主导 Ni，INTP 主导 Ti','INTJ 主导 Ti，INTP 主导 Ni','两者主导都是 Ni，只是外向程度不同','INTJ 主导 Te，INTP 主导 Ne'],answer:0,explain:'INTJ 的功能栈是 Ni-Te-Fi-Se，主导是内倾直觉 Ni；INTP 是 Ti-Ne-Si-Fe，主导是内倾思考 Ti。两者都内向、都理性，但一个先看趋势图景，一个先建逻辑框架。'},
+{q:'荣格所说的“阴影（Shadow）”，最准确的理解是？',options:['天生邪恶、无法改变的人格缺陷','人在公开场合扮演的社会角色面具','被意识压抑、否认，却仍在暗中影响行为的自我部分','MBTI 中的外倾感知功能 Se'],answer:2,explain:'阴影是自我不认同而压抑到无意识中的特质，它不会消失，常以投射、过度反应或失控行为冒出来；其中也可能藏着未被开发的潜能。'},
+{q:'判断一个人的九型主型，关键应该看什么？',options:['外在行为看起来像哪一型，比如爱不爱社交','职业、穿衣风格和兴趣爱好','深层最害怕什么、最渴望什么，靠什么获得安全感','MBTI 类型与九型的固定对应表'],answer:2,explain:'九型看的是动机而非行为：同样的强势，8 号怕被控制、3 号怕没价值、1 号怕自己不正直。先问“他深层在怕什么、靠什么获得安全感”，再对号码。'},
+{q:'一个平时理性克制的人，长期高压后突然暴食、冲动消费、沉迷感官刺激。这在八维里最像什么？',options:['主导功能进入心流状态','劣势功能 grip 爆发：被压抑的最弱功能以失控方式接管','辅助功能发展成熟的表现','第三功能带来的健康放松'],answer:1,explain:'劣势功能长期被忽视，压力耗尽时就会以原始、失控的方式爆发，这叫 grip。例如 Ni 主导者（劣势 Se）高压下暴食、冲动消费，就是 Se 的失控接管。'},
+{q:'九型 5 号的动态箭头方向，下列哪一项正确？',options:['整合（成长）走向 7，压力滑向 8','整合（成长）走向 8，压力滑向 7','整合（成长）走向 2，压力滑向 4','整合（成长）走向 9，压力滑向 3'],answer:1,explain:'5 号健康整合时借 8 号的果断与行动力走进现实；压力下则滑向 7 号，变得焦躁、跳跃、心神不宁，想用更多刺激逃开匮乏感。'},
+{q:'把人格理论用出“成长心态”，最贴切的做法是？',options:['给自己和他人贴上固定标签，解释一切行为','只挑符合自己类型的描述，回避不舒服的部分','用理论觉察自己的自动化反应，发展弱势面、整合阴影','测得越准越好，类型就是命运'],answer:2,explain:'类型是观察镜而非标签。真正的成长是看见自己的自动化反应（如 grip、压力箭头），有意识地发展弱势功能、整合阴影，而不是用类型为自己开脱。'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+const KEY='mind-map-v1';
+let state={checks:{},notes:{},primary:'INTJ',secondary:'INTP',compare:false,enn:8,inst:'sp'};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')state={...state,...s,checks:s.checks||{},notes:s.notes||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* 页签 */
+$$('.nav-btn').forEach(b=>b.onclick=()=>{$$('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+/* 12周 */
+let phaseFilter='all';
+function renderWeeks(){
+  $('#weeks').innerHTML=WEEKS.filter(w=>phaseFilter==='all'||w.phase===+phaseFilter).map(w=>{
+    const ph=PHASES[w.phase-1];
+    const chk=(kind,label)=>{const id='w'+w.week+'-'+kind,on=!!state.checks[id];
+      return `<label class="check ${on?'done':''}"><input type="checkbox" data-check="${id}" ${on?'checked':''}>${label}</label>`};
+    return `<article class="card"><div class="weekhead"><div><span class="badge ${ph.badge}">第 ${w.week} 周 · ${ph.name}</span>
+      <h3 style="margin-top:9px">${esc(w.title)}</h3></div></div>
+      <p class="small" style="margin:10px 0 0"><strong>阅读：</strong><span class="muted">${esc(w.reading)}</span></p>
+      <div class="concepts">${w.concepts.map(c=>`<span class="concept">${esc(c)}</span>`).join('')}</div>
+      <p class="small" style="margin:0"><strong>练习：</strong><span class="muted">${esc(w.exercise)}</span></p>
+      <div class="checks">${chk('read','📖 阅读打卡')}${chk('practice','✍️ 练习打卡')}</div></article>`}).join('');
+  $$('[data-check]').forEach(c=>c.onchange=()=>{state.checks[c.dataset.check]=c.checked;if(!c.checked)delete state.checks[c.dataset.check];save();renderWeeks();renderProgress();if(c.checked)toast('打卡完成，继续保持 🌱')});
+}
+function renderProgress(){
+  const done=Object.values(state.checks).filter(Boolean).length,pct=Math.round(done/24*100);
+  $('#totalPct').textContent=pct;$('#doneCount').textContent=done;$('#totalBar').style.width=pct+'%';
+  $('#headerProgress').textContent=`已完成 ${done} / 24 项 · ${pct}%`;
+  $('#notesCount').textContent=Object.values(state.notes).filter(n=>n&&n.trim()).length;
+  $('#phaseStats').innerHTML=PHASES.map(ph=>{
+    const ws=WEEKS.filter(w=>w.phase===ph.id);let d=0;ws.forEach(w=>{if(state.checks['w'+w.week+'-read'])d++;if(state.checks['w'+w.week+'-practice'])d++});
+    return `<div><div class="tiny muted">${ph.short}</div><strong style="font-size:14px">${d}/6</strong></div>`}).join('');
+}
+$$('#phaseFilter .chip').forEach(b=>b.onclick=()=>{phaseFilter=b.dataset.phase;$$('#phaseFilter .chip').forEach(x=>x.classList.toggle('active',x===b));renderWeeks()});
+/* 八维 */
+function typeGrid(el,selected,cls,onPick){
+  el.innerHTML=MBTI.map(t=>`<button class="typebtn ${t.code===selected?cls:''}" data-code="${t.code}">${t.code}<small>${t.group} · ${t.title}</small></button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>onPick(b.dataset.code));
+}
+function stackCard(code,accent){
+  const t=MBTI.find(x=>x.code===code);
+  return `<div class="card"><div class="row between wrapflex"><div><h3 style="font-size:19px;color:${accent}">${t.code} · ${t.title}</h3>
+    <p class="tiny muted" style="margin:0">${t.group} 组 · 主导 ${t.stack[0]}（${FUNCTIONS[t.stack[0]].name}）/ 辅助 ${t.stack[1]}（${FUNCTIONS[t.stack[1]].name}）</p></div>
+    <span class="badge">${t.stack.slice(0,4).join(' – ')}</span></div>
+    <div class="stack" style="gap:8px;margin-top:14px">${t.stack.map((f,i)=>{const fn=FUNCTIONS[f],sl=SLOTS[i];
+      return `<div class="slot ${sl.zone}"><div class="fn">${f}</div><div><div class="small"><strong>${fn.name}</strong> <span class="muted">· ${sl.label} · ${sl.archetype}</span></div>
+      <div class="tiny muted">${fn.short}</div></div></div>`}).join('')}</div>
+    <div class="result bad" style="margin-top:12px"><strong>压力 grip：</strong>${esc(t.grip)}</div></div>`;
+}
+function renderMbti(){
+  $('#primaryLabel').textContent=state.primary;$('#secondaryLabel').textContent=state.secondary;
+  $('#compareToggle').checked=state.compare;$('#compareWrap').style.display=state.compare?'block':'none';
+  typeGrid($('#primaryGrid'),state.primary,'sel-primary',c=>{state.primary=c;save();renderMbti()});
+  typeGrid($('#secondaryGrid'),state.secondary,'sel-secondary',c=>{state.secondary=c;save();renderMbti()});
+  const out=$('#stackOut');out.className='stackgrid '+(state.compare?'':'single');
+  out.innerHTML=stackCard(state.primary,'var(--teal)')+(state.compare?stackCard(state.secondary,'var(--terra)'):'');
+}
+$('#compareToggle').onchange=e=>{state.compare=e.target.checked;save();renderMbti()};
+let axisFilter='all';
+function renderGlossary(){
+  $('#glossary').innerHTML=Object.entries(FUNCTIONS).map(([code,f])=>{
+    const on=axisFilter==='all'||f.axis===axisFilter;
+    return `<div class="fncard ${axisFilter==='all'?'':on?'hl':'dim'}"><div class="row between"><strong style="font-size:17px;color:var(--teal)">${code}</strong><span class="axisname">${f.axis} 轴</span></div>
+    <div class="small" style="font-weight:700;margin:4px 0">${f.name} <span class="muted" style="font-weight:400">· ${f.cat}</span></div>
+    <p class="tiny muted" style="margin:0 0 6px">${f.short}</p><p class="tiny" style="margin:0">${f.detail}</p></div>`}).join('');
+}
+$$('#axisFilter .chip').forEach(b=>b.onclick=()=>{axisFilter=b.dataset.axis;$$('#axisFilter .chip').forEach(x=>x.classList.toggle('active',x===b));renderGlossary()});
+/* 九型圆环 */
+function ennPos(n){const order=[9,1,2,3,4,5,6,7,8],i=order.indexOf(n),a=(-90+i*40)*Math.PI/180;return[180+128*Math.cos(a),180+128*Math.sin(a)]}
+function renderEnn(){
+  const cur=state.enn,t=ENN[cur];
+  const line=(a,b,color,dash,w,marker)=>{const[x1,y1]=ennPos(a),[x2,y2]=ennPos(b);
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),sh=marker?30:0;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2-dx/L*sh}" y2="${y2-dy/L*sh}" stroke="${color}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''} ${marker?`marker-end="url(#${marker})"`:''} stroke-linecap="round"/>`};
+  let svg=`<defs><marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4B8363"/></marker>
+  <marker id="as" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#C26D4A"/></marker></defs>
+  <circle cx="180" cy="180" r="128" fill="none" stroke="#E4DFD5" stroke-width="1.5"/>`;
+  [[3,6],[6,9],[9,3],[1,4],[4,2],[2,8],[8,5],[5,7],[7,1]].forEach(([a,b])=>svg+=line(a,b,'#DDD6C8',false,1.2));
+  svg+=line(cur,t.stress,'#C26D4A',true,2.4,'as')+line(cur,t.growth,'#4B8363',false,2.6,'ag');
+  for(let n=1;n<=9;n++){const[x,y]=ennPos(n),isCur=n===cur,isWing=t.wings.includes(n);
+    const fill=isCur?'#1E242B':isWing?'#C26D4A':'#FFFFFF',tc=(isCur||isWing)?'#fff':'#1E242B';
+    svg+=`<g class="enn-node" data-enn="${n}"><circle cx="${x}" cy="${y}" r="24" fill="${fill}" stroke="${isCur?'#1E242B':isWing?'#C26D4A':'#CFC8B8'}" stroke-width="1.8"/>
+    <text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="700" fill="${tc}">${n}</text></g>`}
+  svg+=`<text x="180" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#1E242B">${cur} 号</text>
+  <text x="180" y="196" text-anchor="middle" font-size="12" fill="#5F6973">${esc(t.name.split(' / ')[0])}</text>`;
+  $('#ennSvg').innerHTML=svg;
+  $$('#ennSvg .enn-node').forEach(g=>g.onclick=()=>{state.enn=+g.dataset.enn;save();renderEnn()});
+  $('#ennBadge').textContent=t.center.split('（')[0];
+  $('#ennDetail').innerHTML=`<span class="badge terra">${t.center}</span>
+    <h3 style="font-size:19px;margin-top:9px">${cur} 号 · ${esc(t.name)}</h3>
+    <dl class="kv"><dt>核心恐惧</dt><dd>${esc(t.fear)}</dd><dt>核心欲望</dt><dd>${esc(t.desire)}</dd>
+    <dt>合法翼型</dt><dd>${cur}w${t.wings[0]} / ${cur}w${t.wings[1]}</dd>
+    <dt>成长方向</dt><dd>整合走向 <strong style="color:var(--sage)">${t.growth} 号</strong>（${esc(ENN[t.growth].name)}）</dd>
+    <dt>压力方向</dt><dd>解离滑向 <strong style="color:var(--terra)">${t.stress} 号</strong>（${esc(ENN[t.stress].name)}）</dd></dl>
+    <p class="small muted" style="margin:0">${esc(t.note)}</p>`;
+}
+/* 翼型校验 */
+const CENTERS={gut:[8,9,1],heart:[2,3,4],head:[5,6,7]};
+const centerOf=n=>Object.keys(CENTERS).find(k=>CENTERS[k].includes(n));
+const CENTER_CN={gut:'腹中心',heart:'心中心',head:'脑中心'};
+function checkWing(raw){
+  const s=String(raw||'').trim().toLowerCase().replace(/\s+/g,''),box=$('#wingResult');
+  const show=(cls,html)=>{box.className='result '+cls;box.innerHTML=html};
+  let m=s.match(/^([1-9])w([1-9])$/);
+  if(m){const a=+m[1],b=+m[2];
+    if(ENN[a].wings.includes(b))return show('good',`✅ <strong>${a}w${b} 合法。</strong>主型 ${a} 号（${esc(ENN[a].name)}）的相邻翼正是 ${ENN[a].wings.join(' 和 ')}，${b} 号（${esc(ENN[b].name)}）作为翼型会给主型染上它的色彩，但核心恐惧仍由 ${a} 号决定。`);
+    return show('bad',`❌ <strong>${a}w${b} 不合法。</strong>翼型必须是圆环上与主型相邻的号码，${a} 号的合法翼只有 <strong>${a}w${ENN[a].wings[0]}</strong> 和 <strong>${a}w${ENN[a].wings[1]}</strong>，${b} 号并不相邻。如果你同时在 ${a} 号和 ${b} 号身上都看到自己，那多半是 <strong>Tritype</strong>（三元组合），例如把三个中心各取一个号码写成三位数。`)}
+  m=s.match(/^([1-9])([1-9])([1-9])$/);
+  if(m){const nums=[+m[1],+m[2],+m[3]],centers=nums.map(centerOf);
+    if(new Set(nums).size<3)return show('bad',`❌ <strong>${s} 不是有效的 Tritype。</strong>三个号码不能重复，Tritype 要从腹、心、脑三个中心各取一个号码。`);
+    if(new Set(centers).size<3){const dup=CENTER_CN[centers.find((c,i)=>centers.indexOf(c)!==i)];
+      return show('bad',`❌ <strong>${s} 不是标准的 Tritype。</strong>其中有两个号码同属${dup}，而 Tritype 的规则是腹中心（8/9/1）、心中心（2/3/4）、脑中心（5/6/7）各取一个。`)}
+    return show('good',`✅ <strong>${s} 是合法的 Tritype（三元组合）。</strong>它不是翼型，而是三个中心各取一型：${nums.map(n=>`<strong>${n} 号</strong>（${esc(ENN[n].name)}，${CENTER_CN[centerOf(n)]}）`).join('、')}。通常第一个数字是主型，决定核心恐惧；另外两个说明你在情感与思维中心的主要防御方式。例如 845 = 主型 8 + 心中心 4 + 脑中心 5。`)}
+  if(/^[1-9]$/.test(s)){const n=+s;return show('',`这是主型 <strong>${n} 号</strong>（${esc(ENN[n].name)}）。想看翼型可以输入 <strong>${n}w${ENN[n].wings[0]}</strong> 或 <strong>${n}w${ENN[n].wings[1]}</strong>。`)}
+  show('bad','⚠️ 没看懂这个格式。可以试试翼型写法如 <strong>8w7</strong>，或 Tritype 三位数写法如 <strong>845</strong>。');
+}
+$('#wingBtn').onclick=()=>checkWing($('#wingInput').value);
+$('#wingInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkWing(e.target.value)});
+$$('.quick').forEach(b=>b.onclick=()=>{$('#wingInput').value=b.dataset.code;checkWing(b.dataset.code)});
+/* 本能副型 */
+function renderInst(){
+  $$('#instTabs .chip').forEach(x=>x.classList.toggle('active',x.dataset.inst===state.inst));
+  const i=INSTINCTS[state.inst];
+  $('#instOut').innerHTML=`<strong>${esc(i.title)}</strong><p class="small" style="margin:7px 0"><span class="muted">关注点：</span>${esc(i.focus)}</p>
+  <p class="small" style="margin:0 0 7px">${esc(i.desc)}</p><p class="small" style="margin:0"><span class="muted">盲点：</span>${esc(i.blindspot)}</p>`;
+}
+$$('#instTabs .chip').forEach(b=>b.onclick=()=>{state.inst=b.dataset.inst;save();renderInst()});
+/* 笔记 */
+let noteWeek=1;
+function renderNoteChips(){
+  const done=WEEKS.filter(w=>state.notes[w.week]&&state.notes[w.week].trim());
+  $('#noteChips').innerHTML=done.length?done.map(w=>`<button class="chip" data-noteweek="${w.week}">第 ${w.week} 周 · ${esc(w.title)}</button>`).join(''):'<span class="tiny muted">还没有记录，从第 1 周开始吧。</span>';
+  $$('[data-noteweek]').forEach(b=>b.onclick=()=>{noteWeek=+b.dataset.noteweek;$('#noteWeek').value=noteWeek;loadNote()});
+}
+function loadNote(){
+  const w=WEEKS[noteWeek-1];
+  $('#notePrompt').innerHTML=`<strong>第 ${w.week} 周 · ${esc(w.title)}</strong><br>阅读：${esc(w.reading)}<br>练习提示：${esc(w.exercise)}`;
+  $('#noteText').value=state.notes[noteWeek]||'';
+  $('#noteStatus').textContent=state.notes[noteWeek]?'已保存到本机':'尚未保存改动';
+}
+$('#noteWeek').innerHTML=WEEKS.map(w=>`<option value="${w.week}">第 ${w.week} 周 · ${esc(w.title)}</option>`).join('');
+$('#noteWeek').onchange=e=>{noteWeek=+e.target.value;loadNote()};
+$('#noteText').addEventListener('input',()=>{$('#noteStatus').textContent='有未保存的改动'});
+$('#saveNote').onclick=()=>{const v=$('#noteText').value;if(v.trim())state.notes[noteWeek]=v;else delete state.notes[noteWeek];save();loadNote();renderNoteChips();renderProgress();toast('笔记已保存到本机 📝')};
+$('#clearNote').onclick=()=>{delete state.notes[noteWeek];save();loadNote();renderNoteChips();renderProgress();toast('已清空本周笔记')};
+$('#exportBtn').onclick=()=>{
+  const done=WEEKS.filter(w=>state.notes[w.week]&&state.notes[w.week].trim());
+  if(!done.length)return toast('还没有可导出的笔记');
+  const md='# 心灵地图 · 学习笔记\n\n导出时间：'+new Date().toLocaleString('zh-CN')+'\n\n'+done.map(w=>
+    `## 第 ${w.week} 周 · ${w.title}\n\n- 阶段：${PHASES[w.phase-1].name}\n- 阅读：${w.reading}\n- 练习：${w.exercise}\n- 打卡：阅读 ${state.checks['w'+w.week+'-read']?'✅':'⬜'} / 练习 ${state.checks['w'+w.week+'-practice']?'✅':'⬜'}\n\n${state.notes[w.week]}\n`).join('\n---\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+  a.download='心灵地图-学习笔记.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('笔记已导出为 Markdown');
+};
+/* 测验 */
+let quizIdx=0,quizAns=Array(QUIZ.length).fill(null);
+function renderQuiz(){
+  const q=QUIZ[quizIdx],picked=quizAns[quizIdx];
+  const score=quizAns.filter((a,i)=>a===QUIZ[i].answer).length,answered=quizAns.filter(a=>a!==null).length;
+  $('#quizScore').textContent=score+' / '+QUIZ.length;
+  $('#quizBar').style.width=((quizIdx+1)/QUIZ.length*100)+'%';
+  let html=`<div class="tiny muted">第 ${quizIdx+1} / ${QUIZ.length} 题</div><div style="font-weight:700;line-height:1.65">${esc(q.q)}</div>`;
+  html+=q.options.map((o,i)=>{let cls='opt';if(picked!==null){if(i===q.answer)cls+=' correct';else if(i===picked)cls+=' wrong'}
+    return `<button class="${cls}" data-opt="${i}">${'ABCD'[i]}. ${esc(o)}</button>`}).join('');
+  if(picked!==null)html+=`<div class="explain">${picked===q.answer?'✅ 答对了。':'❌ 不对，正确答案是 '+'ABCD'[q.answer]+'。'}${esc(q.explain)}</div>`;
+  if(answered===QUIZ.length)html+=`<div class="result good" style="text-align:center"><strong>完成！得分 ${score} / ${QUIZ.length}</strong><br><span class="small muted">${score===8?'全对，概念已经很扎实了。':score>=6?'很不错，错题的解析值得再看一遍。':'没关系，回到对应周次的卡片复习后再测一次。'}</span></div>`;
+  $('#quizBody').innerHTML=html;
+  $$('#quizBody [data-opt]').forEach(b=>b.onclick=()=>{quizAns[quizIdx]=+b.dataset.opt;renderQuiz()});
+  $('#quizPrev').disabled=quizIdx===0;$('#quizNext').disabled=quizIdx===QUIZ.length-1;
+}
+$('#quizPrev').onclick=()=>{if(quizIdx>0){quizIdx--;renderQuiz()}};
+$('#quizNext').onclick=()=>{if(quizIdx<QUIZ.length-1){quizIdx++;renderQuiz()}};
+$('#quizRestart').onclick=()=>{quizIdx=0;quizAns=Array(QUIZ.length).fill(null);renderQuiz();toast('测验已重新开始')};
+/* 初始化 */
+renderWeeks();renderProgress();renderMbti();renderGlossary();renderEnn();checkWing($('#wingInput').value);renderInst();loadNote();renderNoteChips();renderQuiz();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
